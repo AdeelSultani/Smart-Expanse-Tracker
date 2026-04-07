@@ -1,7 +1,9 @@
-
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:smart_expnase_tracker/provider/auth_provider.dart';
 import 'package:smart_expnase_tracker/screens/signup_screen.dart';
 import 'package:smart_expnase_tracker/widgets/custom_button.dart';
+import 'package:smart_expnase_tracker/widgets/custom_snackbar.dart';
 
 import 'package:smart_expnase_tracker/widgets/custom_text.dart';
 
@@ -16,7 +18,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   TextEditingController emailcontroller = TextEditingController();
   TextEditingController passwordcontroller = TextEditingController();
- 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -27,7 +29,6 @@ class _LoginScreenState extends State<LoginScreen> {
               Color(0xFF5FAFA7), // top (light teal)
               Color(0xFF3E8E86), // middle
               Color(0xFF2C6E67), // bottom (dark teal)
-             
             ],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -126,7 +127,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                               keyboardType: TextInputType.emailAddress,
                               validator: (value) {
-                                if (value==null) {
+                                if (value == null) {
                                   return 'Enter a valid password';
                                 }
                                 return null;
@@ -134,20 +135,34 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                           ),
                           SizedBox(height: 20),
-                          CustomButton(
-                            title: 'Login',
-                            callback: () {
-                                           if (_formKey.currentState!.validate()) {  
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Processing Data...')),
-      );
-    }
-                            },
-                            width: 250,
-                            height: 50,
-                            borderRadius: 30,
-                            fontsize: 20,
-                          ),
+                        Consumer<AuthProvider>(
+  builder: (context, authProvider, child) {
+    return authProvider.isLoading
+        ? CircularProgressIndicator()
+        : CustomButton(
+            title: 'Login',
+            callback: () async {
+              if (_formKey.currentState!.validate()) {
+
+                await authProvider.login(
+                  emailcontroller.text,
+                  passwordcontroller.text,
+                );
+
+                if (authProvider.errormsg == "success") {
+                  Navigator.pushReplacementNamed(context, '/HomePageWithNavBar');
+                } else {
+                 CustomSnackBar().showMessage(authProvider.errormsg.toString(), Colors.red, context);
+                }
+              }
+            },
+            width: 250,
+            height: 50,
+            borderRadius: 30,
+            fontsize: 20,
+          );
+  },
+),
                           SizedBox(height: 29),
                         ],
                       ),

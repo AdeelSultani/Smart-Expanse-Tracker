@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:smart_expnase_tracker/firebase_options.dart';
 import 'package:smart_expnase_tracker/provider/auth_provider.dart';
+import 'package:smart_expnase_tracker/provider/category_provider.dart';
+import 'package:smart_expnase_tracker/screens/navigation_bar.dart';
 import 'package:smart_expnase_tracker/screens/splash_screen.dart';
 
 Future<void> main() async {
@@ -21,11 +23,15 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => CategoryProvider()),
        // ChangeNotifierProvider(create: (_) => ExpenseProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         home: SplashScreen(),
+         routes: {
+    '/HomePageWithNavBar': (context) => HomePageWithNavBar(),
+  },
       ),
     );
   }

@@ -1,8 +1,11 @@
-
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:smart_expnase_tracker/provider/auth_provider.dart';
+import 'package:smart_expnase_tracker/screens/home_screen.dart';
 import 'package:smart_expnase_tracker/screens/login_screen.dart';
+import 'package:smart_expnase_tracker/screens/navigation_bar.dart';
 import 'package:smart_expnase_tracker/widgets/custom_button.dart';
-
+import 'package:smart_expnase_tracker/widgets/custom_snackbar.dart';
 import 'package:smart_expnase_tracker/widgets/custom_text.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -16,7 +19,9 @@ class _SignupScreenState extends State<SignupScreen> {
   final _formKey = GlobalKey<FormState>();
   TextEditingController emailcontroller = TextEditingController();
   TextEditingController passwordcontroller = TextEditingController();
-   TextEditingController namecontroller = TextEditingController();
+  TextEditingController namecontroller = TextEditingController();
+  TextEditingController phonecontroller = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -24,10 +29,9 @@ class _SignupScreenState extends State<SignupScreen> {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              Color(0xFF5FAFA7), // top (light teal)
-              Color(0xFF3E8E86), // middle
-              Color(0xFF2C6E67), // bottom (dark teal)
-              // Colors.white
+              Color(0xFF5FAFA7),
+              Color(0xFF3E8E86),
+              Color(0xFF2C6E67),
             ],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -35,16 +39,20 @@ class _SignupScreenState extends State<SignupScreen> {
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-
           children: [
             Center(
-              child:CustomText(text: 'Sign Up', fontSize: 30, fontWeight: FontWeight.bold,color: Colors.white,)
+              child: CustomText(
+                text: 'Sign Up',
+                fontSize: 30,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
             ),
             Card(
               elevation: 100,
               child: Container(
                 width: 300,
-                height: 413,
+                height: 480,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [Color(0xFF5FAFA7), Colors.white],
@@ -56,7 +64,6 @@ class _SignupScreenState extends State<SignupScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
-                  spacing: 10,
                   children: [
                     CustomText(
                       text: 'Create New Account',
@@ -64,7 +71,6 @@ class _SignupScreenState extends State<SignupScreen> {
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
-                    // Form ki state track karne ke liye
                     Form(
                       key: _formKey,
                       child: Column(
@@ -89,10 +95,10 @@ class _SignupScreenState extends State<SignupScreen> {
                               keyboardType: TextInputType.text,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
-                  return 'Please enter a name';
-                }
-                return null;
-              },
+                                  return 'Please enter a name';
+                                }
+                                return null;
+                              },
                             ),
                           ),
                           Padding(
@@ -114,15 +120,13 @@ class _SignupScreenState extends State<SignupScreen> {
                               ),
                               keyboardType: TextInputType.emailAddress,
                               validator: (value) {
-                                if (!value!.contains('@')) {
+                                if (value == null || !value.contains('@')) {
                                   return 'Please enter a valid email';
                                 }
                                 return null;
                               },
                             ),
                           ),
- 
-     
                           Padding(
                             padding: EdgeInsets.all(8),
                             child: TextFormField(
@@ -130,7 +134,7 @@ class _SignupScreenState extends State<SignupScreen> {
                               decoration: InputDecoration(
                                 fillColor: Colors.white,
                                 filled: true,
-                                labelText: 'password',
+                                labelText: 'Password',
                                 hintText: '********',
                                 prefixIcon: Icon(
                                   Icons.lock,
@@ -140,49 +144,122 @@ class _SignupScreenState extends State<SignupScreen> {
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                               ),
-                              keyboardType: TextInputType.emailAddress,
+                              obscureText: true,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
-                  return 'Please enter a password';
-                }
-                return null;
-              },
+                                  return 'Please enter a password';
+                                }
+                                return null;
+                              },
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.all(8),
+                            child: TextFormField(
+                              controller: phonecontroller,
+                              decoration: InputDecoration(
+                                fillColor: Colors.white,
+                                filled: true,
+                                labelText: 'Phone',
+                                hintText: '03........',
+                                prefixIcon: Icon(
+                                  Icons.phone,
+                                  color: Color(0xFF3AA89D),
+                                ),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                              ),
+                              keyboardType: TextInputType.phone,
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return 'Please enter a phone number';
+                                }
+                                return null;
+                              },
                             ),
                           ),
                           SizedBox(height: 20),
-                          CustomButton(
-                            title: 'Signup',
-                            callback: () {
-                              if (_formKey.currentState!.validate()) {  
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Processing Data...')),
-      );
-    }
+                          Consumer<AuthProvider>(
+                            builder: (context, auth, child) {
+                              return auth.isLoading
+                                  ? CircularProgressIndicator(
+                                      color: Colors.green,
+                                    )
+                                  : CustomButton(
+                                      title: 'Signup',
+                                      callback: () async {
+                                        if (_formKey.currentState!.validate()) {
+                                          String email =
+                                              emailcontroller.text.trim();
+                                          String password =
+                                              passwordcontroller.text.trim();
+                                          String name =
+                                              namecontroller.text.trim();
+                                          String phone =
+                                              phonecontroller.text.trim();
+
+                                          bool success = await auth.signup(
+                                            email,
+                                            password,
+                                            name,
+                                            phone,
+                                          );
+
+                                          if (success) {
+                                            Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (_) =>
+                                                      HomePageWithNavBar()),
+                                            );
+                                          } else {
+                                            CustomSnackBar().showMessage(
+                                                'Signup Failed',
+                                                Colors.red,
+                                                context);
+                                          }
+                                        }
+                                      },
+                                      width: 250,
+                                      height: 50,
+                                      borderRadius: 30,
+                                      fontsize: 20,
+                                    );
                             },
-                            width: 250,
-                            height: 50,
-                            borderRadius: 30,
-                            fontsize: 20,
                           ),
                           SizedBox(height: 15),
                         ],
                       ),
                     ),
-                      Row(
-            
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(left: 50),
-                child: CustomText(text: 'Already have account?', fontSize: 18, fontWeight: FontWeight.w500,color: Color(0xff3AA89D),),
-              ),
-               InkWell(
-                onTap: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (_)=>LoginScreen()));
-                },
-                child: CustomText(text: 'Log In', fontSize: 18, fontWeight:FontWeight.w500,color: Color(0xff3AA89D),)),
-              
-            ],
-           )
+                    Row(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(left: 50),
+                          child: CustomText(
+                            text: 'Already have account?',
+                            fontSize: 18,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xff3AA89D),
+                          ),
+                        ),
+                        InkWell(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (_) => LoginScreen()),
+                            );
+                          },
+                          child: CustomText(
+                            text: 'Log In',
+                            fontSize: 18,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xff3AA89D),
+                          ),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),

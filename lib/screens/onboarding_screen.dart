@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:smart_expnase_tracker/screens/login_screen.dart';
+import 'package:smart_expnase_tracker/screens/signup_screen.dart';
 import 'package:smart_expnase_tracker/widgets/custom_button.dart';
 import 'package:smart_expnase_tracker/widgets/custom_text.dart';
 
@@ -32,7 +33,14 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
         
            CustomText(text: 'save more', fontSize: 36, fontWeight: FontWeight.bold,color: Color(0xff3AA89D),),
            SizedBox(height: 10,),
-           CustomButton(title: 'Get Started', callback: (){}, width: 358, height: 64, borderRadius: 40,fontsize: 16,),
+           CustomButton(title: 'Get Started', callback: (){
+             Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (_) =>
+                                                      SignupScreen()),
+                                            );
+           }, width: 358, height: 64, borderRadius: 40,fontsize: 16,),
            SizedBox(height: 29,),
            Row(
             

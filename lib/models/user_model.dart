@@ -2,13 +2,13 @@ class UserModel {
   String uid;
   String name;
   String email;
-
+   String phone;
 
   UserModel({
     required this.uid,
     required this.name,
     required this.email,
-
+    required this.phone
   });
 
   // Convert to Map (for Firestore)
@@ -17,7 +17,7 @@ class UserModel {
       'uid': uid,
       'name': name,
       'email': email,
-
+      'phone':phone
     };
   }
 
@@ -27,6 +27,7 @@ class UserModel {
       uid: map['uid'] ?? '',
       name: map['name'] ?? '',
       email: map['email'] ?? '',
+      phone: map['phone'] ??''
     );
   }
 }
