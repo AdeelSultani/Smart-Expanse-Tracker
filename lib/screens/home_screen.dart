@@ -6,8 +6,9 @@ import 'package:smart_expnase_tracker/widgets/custom_snackbar.dart';
 import 'package:smart_expnase_tracker/widgets/custom_text.dart';
 
 class HomeScreen extends StatelessWidget {
-   HomeScreen({super.key});
+    HomeScreen({super.key});
   final categoryController = TextEditingController();
+  String userid='';
   @override
   Widget build(BuildContext context) {
     print('Wholle Screen build');
@@ -26,6 +27,7 @@ class HomeScreen extends StatelessWidget {
       body: Center(
         child: Consumer<AuthProvider>(
           builder: (context, auth, _) {
+            userid=auth.currentUser!.uid.toString();
             print('only text widget build');
             if (auth.currentUser == null) {
               return CircularProgressIndicator();
@@ -86,6 +88,7 @@ class HomeScreen extends StatelessWidget {
                     SizedBox(height: 20),
                     Consumer<CategoryProvider>(
                       builder: (context, provider, _) {
+                        print('only this widger build');
                         return provider.isLoading
                             ? CircularProgressIndicator(color: Colors.white)
                             : ElevatedButton(
@@ -106,9 +109,10 @@ class HomeScreen extends StatelessWidget {
                                     );
                                     return;
                                   }
-
+                                 
                                   await provider.addCategory(
                                     categoryController.text,
+                                    userid
                                   );
 
                                   if (provider.errorMsg == "success") {

@@ -25,6 +25,7 @@ Future<String> login(String email, String password) async {
 
   Future<bool> signup(String email, String password, String name,String phone) async {
     try{
+      
     UserCredential userCredential =
         await _auth.createUserWithEmailAndPassword(
       email: email,

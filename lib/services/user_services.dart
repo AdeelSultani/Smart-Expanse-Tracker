@@ -19,16 +19,25 @@ class UserServices{
       return null;
     }
   }
-  Future<String> addCategory(String name) async {
+  Future<String> addCategory(String name,String userid) async {
   try {
-    await FirebaseFirestore.instance.collection('categories').add({
-      'name': name,
-      'createdAt': DateTime.now(),
-    });
+    String id=DateTime.now().millisecondsSinceEpoch.toString();
+     _db.collection('categories').doc(id).set({
+  'id': id,
+  'userid':userid,
+  'name': name,
+  'createdAt': DateTime.now(),
+  
+});
+return "success";
 
-    return "success";
-  } catch (e) {
-    print("Error adding category: $e");
+    
+  }on FirebaseException catch(error){
+    return error.code;
+  }
+  
+   catch (e) {
+
     return "Failed to add category";
   }
 }
