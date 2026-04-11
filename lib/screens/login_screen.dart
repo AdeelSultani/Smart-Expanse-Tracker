@@ -141,7 +141,7 @@ class _LoginScreenState extends State<LoginScreen> {
         ? CircularProgressIndicator()
         : CustomButton(
             title: 'Login',
-            callback: () async {
+            onPressed: () async {
               if (_formKey.currentState!.validate()) {
 
                 await authProvider.login(

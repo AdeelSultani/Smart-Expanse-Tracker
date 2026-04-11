@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 import 'package:smart_expnase_tracker/firebase_options.dart';
 import 'package:smart_expnase_tracker/provider/auth_provider.dart';
 import 'package:smart_expnase_tracker/provider/category_provider.dart';
+import 'package:smart_expnase_tracker/provider/expanse_provider.dart';
+import 'package:smart_expnase_tracker/provider/image_provider.dart';
 import 'package:smart_expnase_tracker/screens/navigation_bar.dart';
 import 'package:smart_expnase_tracker/screens/splash_screen.dart';
 
@@ -24,7 +26,8 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => CategoryProvider()),
-       // ChangeNotifierProvider(create: (_) => ExpenseProvider()),
+        ChangeNotifierProvider(create: (_) => ExpanseProvider()),
+        ChangeNotifierProvider(create: (_) => ImageProviderModel()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

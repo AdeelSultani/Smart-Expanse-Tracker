@@ -188,7 +188,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                     )
                                   : CustomButton(
                                       title: 'Signup',
-                                      callback: () async {
+                                      onPressed: () async {
                                         if (_formKey.currentState!.validate()) {
                                           String email =
                                               emailcontroller.text.trim();

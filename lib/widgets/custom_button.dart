@@ -2,17 +2,20 @@ import 'package:flutter/material.dart';
 
 class CustomButton extends StatelessWidget {
   final String title;
-  final VoidCallback callback;
- final double ?fontsize;
- final double width;
+  final VoidCallback onPressed;
+  final double? fontsize;
+  final double width;
   final double height;
   final double borderRadius;
 
-   const CustomButton({ super.key, required this.title,required this.callback,
+  const CustomButton({
+    super.key,
+    required this.title,
+    required this.onPressed,
     required this.width,
     required this.height,
     required this.borderRadius,
-    this.fontsize
+    this.fontsize, 
   });
 
   @override
@@ -21,9 +24,9 @@ class CustomButton extends StatelessWidget {
       width: width,
       height: height,
       child: ElevatedButton(
-        onPressed: callback,
+        onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: Color(0xff3AA89D),
+          backgroundColor: const Color(0xff3AA89D),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius),
           ),
@@ -32,7 +35,7 @@ class CustomButton extends StatelessWidget {
           title,
           style: TextStyle(
             color: Colors.white,
-            fontSize:fontsize,
+            fontSize: fontsize,
             fontWeight: FontWeight.bold,
           ),
         ),

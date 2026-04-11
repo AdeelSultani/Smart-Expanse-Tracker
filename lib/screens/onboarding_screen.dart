@@ -33,7 +33,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
         
            CustomText(text: 'save more', fontSize: 36, fontWeight: FontWeight.bold,color: Color(0xff3AA89D),),
            SizedBox(height: 10,),
-           CustomButton(title: 'Get Started', callback: (){
+           CustomButton(title: 'Get Started', onPressed: (){
              Navigator.pushReplacement(
                                               context,
                                               MaterialPageRoute(
